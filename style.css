@@ -55,7 +55,12 @@ a {
   z-index: 100;
   background: var(--cream);
   box-shadow: 0 4px 18px rgba(37, 55, 43, 0.1);
-  transition: box-shadow 0.25s ease;
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.28s ease;
+}
+.site-header.header-hidden {
+  transform: translateY(-110%);
 }
 .header-inner {
   width: min(1360px, calc(100% - 56px));
@@ -97,12 +102,16 @@ a {
 .main-navigation {
   display: flex;
   align-items: center;
-  gap: clamp(17px, 2.3vw, 34px);
+  gap: clamp(12px, 1.55vw, 23px);
   color: var(--sage-dark);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
 }
 .main-navigation a {
+  position: relative;
+  padding: 10px 0;
   opacity: 0.94;
   transition:
     opacity 0.2s ease,
@@ -113,8 +122,19 @@ a {
   opacity: 1;
 }
 .main-navigation .nav-contact {
-  padding: 12px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 11px 16px;
+  border: 1px solid var(--sage-dark);
+  border-radius: 999px;
+  color: var(--sage-dark);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.main-navigation .nav-contact:hover {
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+  color: var(--white);
 }
 .menu-toggle {
   display: none;
@@ -584,8 +604,11 @@ h2 em {
     gap: 18px;
   }
   .main-navigation {
-    gap: 15px;
-    font-size: 10px;
+    gap: 10px;
+    font-size: 9px;
+  }
+  .main-navigation .nav-contact {
+    padding: 9px 11px;
   }
   .brand-tile {
     width: 150px;
@@ -637,7 +660,8 @@ h2 em {
     justify-content: center;
     gap: 6px;
     padding: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(52, 75, 61, 0.35);
+    border-radius: 4px;
     background: transparent;
   }
   .menu-toggle span {
@@ -654,7 +678,8 @@ h2 em {
     align-items: stretch;
     gap: 0;
     padding: 8px 20px 18px;
-    background: var(--sage-dark);
+    background: var(--cream);
+    box-shadow: 0 12px 22px rgba(37, 55, 43, 0.12);
   }
   .main-navigation.is-open {
     display: flex;
@@ -662,14 +687,15 @@ h2 em {
   }
   .main-navigation a {
     padding: 13px 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(52, 75, 61, 0.13);
+    color: var(--sage-dark);
     font-size: 12px;
   }
   .main-navigation .nav-contact {
     margin-top: 12px;
     padding: 13px;
     text-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(52, 75, 61, 0.4);
   }
   .hero {
     width: calc(100% - 38px);
@@ -1548,4 +1574,211 @@ main > section + section {
   margin: 0 auto;
   object-fit: contain;
   filter: drop-shadow(0 12px 12px rgba(40, 54, 47, 0.12));
+}
+
+/* Alternating section surfaces create a clearer rhythm as the page scrolls. */
+.about {
+  width: 100%;
+  padding-inline: max(36px, calc((100% - var(--content-width)) / 2));
+  background: #fffefa;
+  box-sizing: border-box;
+}
+.product-section {
+  background: #f0f3ed;
+}
+.process {
+  background: #fffefa;
+}
+.packages {
+  background: #f0f3ed;
+}
+.quality-section {
+  background: #fffefa;
+}
+.clients-section {
+  background: #f0f3ed;
+}
+.journalist {
+  width: 100%;
+  padding-inline: max(36px, calc((100% - var(--content-width)) / 2));
+  background: #fffefa;
+  box-sizing: border-box;
+}
+.faq-section {
+  background: #f0f3ed;
+}
+.legacy-section {
+  background: #fffefa;
+}
+.package-spines {
+  display: block;
+  width: min(760px, 100%);
+  max-height: 270px;
+  object-fit: contain;
+  margin: 28px auto 0;
+  filter: drop-shadow(0 12px 12px rgba(40, 54, 47, 0.13));
+}
+.portrait-video-frame {
+  width: min(100%, 260px);
+  aspect-ratio: 9 / 16;
+  margin: 0 auto 12px;
+  overflow: hidden;
+  background: #202720;
+  box-shadow: 0 12px 26px rgba(40, 54, 47, 0.13);
+}
+.portrait-video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.testimonial-video p {
+  max-width: 260px;
+  margin-inline: auto;
+}
+@media (max-width: 700px) {
+  .site-header.header-hidden {
+    transform: translateY(-110%);
+  }
+  .main-navigation {
+    white-space: normal;
+  }
+  .about,
+  .journalist {
+    padding-inline: 19px;
+  }
+  .package-spines {
+    margin-top: 20px;
+  }
+  .portrait-video-frame {
+    width: min(100%, 230px);
+  }
+}
+
+/* Warm ivory and soft antique-gold section rhythm (replaces the mint tint). */
+.product-section,
+.packages,
+.clients-section,
+.faq-section {
+  background: #f6eee2;
+}
+.about,
+.process,
+.quality-section,
+.journalist,
+.legacy-section {
+  background: #fffefa;
+}
+
+/* Give the desktop links room to breathe, then switch to a menu before they collide. */
+@media (max-width: 1100px) {
+  .header-inner {
+    width: calc(100% - 36px);
+    min-height: 74px;
+    gap: 18px;
+  }
+  .brand-tile {
+    width: 145px;
+    height: 54px;
+  }
+  .site-header.is-scrolled .brand-tile {
+    width: 135px;
+    height: 49px;
+  }
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px;
+    border: 1px solid rgba(52, 75, 61, 0.35);
+    border-radius: 4px;
+    background: transparent;
+    flex-shrink: 0;
+  }
+  .menu-toggle span {
+    width: 100%;
+    height: 1px;
+    background: var(--sage-dark);
+  }
+  .main-navigation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 22px 18px;
+    white-space: normal;
+    background: var(--cream);
+    box-shadow: 0 12px 22px rgba(37, 55, 43, 0.12);
+  }
+  .main-navigation.is-open {
+    display: flex;
+  }
+  .main-navigation a {
+    padding: 13px 4px;
+    border-bottom: 1px solid rgba(52, 75, 61, 0.13);
+    color: var(--sage-dark);
+    font-size: 13px;
+  }
+  .main-navigation .nav-contact {
+    margin-top: 12px;
+    padding: 12px 14px;
+    text-align: center;
+    border: 1px solid rgba(52, 75, 61, 0.4);
+  }
+}
+@media (min-width: 1101px) {
+  .menu-toggle {
+    display: none;
+  }
+  .main-navigation {
+    display: flex;
+  }
+}
+
+/* Responsive header: switch to the compact menu before desktop links can be clipped. */
+.header-inner {
+  max-width: 1360px;
+  box-sizing: border-box;
+}
+@media (min-width: 1101px) {
+  .header-inner {
+    width: min(1360px, calc(100% - 56px));
+  }
+  .main-navigation {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: clamp(10px, 1.2vw, 18px);
+  }
+}
+@media (max-width: 1100px) {
+  .header-inner {
+    width: calc(100% - 40px);
+  }
+  .menu-toggle {
+    display: flex;
+  }
+  .main-navigation {
+    display: none;
+  }
+  .main-navigation.is-open {
+    display: flex;
+  }
+}
+@media (max-width: 420px) {
+  .header-inner {
+    width: calc(100% - 28px);
+  }
+  .brand-tile {
+    width: 132px;
+  }
+  .site-header.is-scrolled .brand-tile {
+    width: 124px;
+  }
 }
